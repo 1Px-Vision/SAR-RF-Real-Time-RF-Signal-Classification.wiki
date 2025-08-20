@@ -47,3 +47,11 @@ Both paths share the same model family; only the export/compile toolchain differ
 1. Comms/UI: Ethernet REST/ZeroMQ/UDP; optional web UI (Dash/Plotly) with spectrum/waterfall and class bars.
 
 1. (Planned) Geolocation: bearing/DoA fusion, TDoA with multiple nodes, map overlays.
+
+## GPU deployment (overview)
+
+* Export ONNX from training.
+
+* Build a TensorRT engine (FP16/INT8) or run via PyTorch/TensorFlow.
+
+* Serve an identical Ethernet API to the UI/mission computer.
