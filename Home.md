@@ -55,3 +55,13 @@ Both paths share the same model family; only the export/compile toolchain differ
 * Build a TensorRT engine (FP16/INT8) or run via PyTorch/TensorFlow.
 
 * Serve an identical Ethernet API to the UI/mission computer.
+
+## Real-time constraints & target metrics
+
+* End-to-end latency (1×1024 window): ≤10 ms (goal, DPU) / ≤20 ms (GPU mobile).
+
+* Throughput: ≥100 FPS per stream on embedded; scalable via batching on GPU.
+
+* Power: <6–8 W (DPU SoC node), 15–30 W (Jetson class).
+
+* Robustness: stable classification from −10 dB SNR upward with temporal smoothing.
