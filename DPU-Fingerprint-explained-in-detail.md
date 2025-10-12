@@ -38,5 +38,23 @@ It is important to note that as the DPU's capabilities continue to improve, the 
 
 For a complete list of the latest version DPU targets and their respective fingerprints, you can refer to this link:
 
-[text](https://github.com/Xilinx/Vitis-AI/tree/master/src/vai_runtime/target_factory/targets)
+[https://github.com/Xilinx/Vitis-AI/tree/master/src/vai_runtime/target_factory/targets](https://github.com/Xilinx/Vitis-AI/tree/master/src/vai_runtime/target_factory/targets)
+The problem of DPU fingerprint verification failure when running AI applications is common in custom-configured DPU IPs, and the model is not recompiled with the updated arch.json after recompiling with DPU TRD.
+
+In the case of the ZCU102/104 DPU TRD, for custom configurations in the Vitis process, you can find the arch.json file here:
+
+$TRD_HOME/prj/Vitis/binary_container_1/link/vivado/vpl/prj/prj.gen/sources_1/bd/<bd name>/ip/<bd name>_DPUCZDX8G_1_0/arch.json
+
+In the Vivado flow, it's located here: $TRD_HOME/prj/Vivado/hw/srcs/<top>/ip/<top>_DPUCZDX8G_0/arch.json
+
+This file can be used in the -a option of the above vai_c_ compile commands. In fact, if the DPU TRD project is missing and the above file cannot be located, you can also use the xdputil tool to obtain the DPU fingerprint information of the current xmodel and the target platform. The source code of xdputil is provided by Vitis AI Libray:
+
+[https://github.com/Xilinx/Vitis-AI/tree/master/src/vai_library/usefultools](https://github.com/Xilinx/Vitis-AI/tree/master/src/vai_library/usefultools)
+
+To obtain the DPU fingerprint information of an existing deploy xmodel, you can run the xdputil model command:
+
+xdputil xmodel <xmodel> -l
+
+-l lists the attributes of the subgraph, and the fingerprint information is included in the information of the DPU subgraph. Here's an example:
+
 
