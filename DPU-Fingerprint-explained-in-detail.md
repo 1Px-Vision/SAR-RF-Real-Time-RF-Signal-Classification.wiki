@@ -88,4 +88,4 @@ If the DPU fingerprint information contained in the xmodel loaded by the applica
 
 Use the new `arch.json` to recompile the quantization model to achieve the DPU matching result.
 
-Finally, if you want to turn off fingerprint checking, you can set the environment variable "XLNX_ENABLE_FINGERPRINT_CHECK=0". This may be useful in some development scenarios, such as confirming that the fingerprint is an error, but in fact the fingerprints of xmodel and platform xclbin are matched, and the test can be continued with the help of this environment variable.
+Finally, if you want to turn off fingerprint checking, you can set the environment variable `XLNX_ENABLE_FINGERPRINT_CHECK=0`. This may be useful in some development scenarios, such as confirming that the fingerprint is an error, but in fact the fingerprints of xmodel and platform xclbin are matched, and the test can be continued with the help of this environment variable.
