@@ -58,6 +58,6 @@ xdputil xmodel <xmodel> -l
 
 -l lists the attributes of the subgraph, and the fingerprint information is included in the information of the DPU subgraph. Here's an example:
 
-![alt](url)
+![https://github.com/1Px-Vision/SAR-RF-Real-Time-RF-Signal-Classification/blob/main/Hardware/DPU_Fingerprint_1.jpg](https://github.com/1Px-Vision/SAR-RF-Real-Time-RF-Signal-Classification/blob/main/Hardware/DPU_Fingerprint_1.jpg)
 
 
