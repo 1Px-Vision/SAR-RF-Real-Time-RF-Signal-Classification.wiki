@@ -39,6 +39,7 @@ It is important to note that as the DPU's capabilities continue to improve, the 
 For a complete list of the latest version DPU targets and their respective fingerprints, you can refer to this link:
 
 [https://github.com/Xilinx/Vitis-AI/tree/master/src/vai_runtime/target_factory/targets](https://github.com/Xilinx/Vitis-AI/tree/master/src/vai_runtime/target_factory/targets)
+
 The problem of DPU fingerprint verification failure when running AI applications is common in custom-configured DPU IPs, and the model is not recompiled with the updated arch.json after recompiling with DPU TRD.
 
 In the case of the ZCU102/104 DPU TRD, for custom configurations in the Vitis process, you can find the arch.json file here:
@@ -56,5 +57,7 @@ To obtain the DPU fingerprint information of an existing deploy xmodel, you can 
 xdputil xmodel <xmodel> -l
 
 -l lists the attributes of the subgraph, and the fingerprint information is included in the information of the DPU subgraph. Here's an example:
+
+![alt](url)
 
 
