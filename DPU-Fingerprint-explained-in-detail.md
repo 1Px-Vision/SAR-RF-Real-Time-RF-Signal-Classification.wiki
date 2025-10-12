@@ -61,3 +61,24 @@ xdputil xmodel <xmodel> -l
 ![https://github.com/1Px-Vision/SAR-RF-Real-Time-RF-Signal-Classification/blob/main/Hardware/DPU_Fingerprint_1.jpg](https://github.com/1Px-Vision/SAR-RF-Real-Time-RF-Signal-Classification/blob/main/Hardware/DPU_Fingerprint_1.jpg)
 
 
+You can see that the DPU target used for compilation is named DPUCVDX8H_ISA1_F2W2_8PE and the fingerprint is 0x501000000140fee.
+
+On the target board with the board image loaded, you can use the xdputil query command to obtain the DPU fingerprint information of the current platform.
+
+The following is an example of printing the DPU information part VCK5000 running xdputil query:
+
+![https://github.com/1Px-Vision/SAR-RF-Real-Time-RF-Signal-Classification/blob/main/Hardware/DPU_Fingerprint_2.jpg](https://github.com/1Px-Vision/SAR-RF-Real-Time-RF-Signal-Classification/blob/main/Hardware/DPU_Fingerprint_2.jpg)
+
+As you can see, the DPU target is named DPUCVDX8H_ISA1_F2W4_4PE and the fingerprint is 0x5010000001e082f.
+
+If the DPU fingerprint information contained in the xmodel loaded by the application does not match the DPU information of the target platform, the above fingerprint information can be used in a self-built arch.json file containing the following content:
+
+{
+
+"fingerprint":"0x5010000001e082f "
+
+}
+
+Use the new arch.json to recompile the quantization model to achieve the DPU matching result.
+
+Finally, if you want to turn off fingerprint checking, you can set the environment variable "XLNX_ENABLE_FINGERPRINT_CHECK=0". This may be useful in some development scenarios, such as confirming that the fingerprint is an error, but in fact the fingerprints of xmodel and platform xclbin are matched, and the test can be continued with the help of this environment variable.
